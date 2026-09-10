@@ -1,0 +1,53 @@
+@page
+@model KhumaloCraft_POE.Pages.Contact_UsModel
+@{
+}
+<H1>Get in contact with us!</H1>
+<p>It's free of course</p>
+
+<style>
+    body {
+        background-image: url('images/bg.jpg');
+    }
+
+    .fil{
+        max-width: 1000px;
+        margin: 20px auto;
+        background-color: White;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+</style>
+
+<div class = "fil">
+    <form method ="post">
+
+        <label for ="fname"> First Name </label>
+        <br/>
+
+        <input type="text" id="fname" name="firstname"/>
+        <br/>
+
+        <label for="lname"> Last Name </label>
+        <br/>
+
+        <input type="text" id="lname" name="lastname"/>
+        <br/>
+
+        <label for="message"> Message </label>
+        <br/>
+
+        <textarea id="message" name="message" style="height:200px"></textarea>
+        <br/>
+
+        <input type="submit" value="Submit"/>
+
+    </form>
+</div>
+
+@if (Model.hasdata)
+{
+    <p> Pleased to meet you @Model.firstname @Model.lastname </p>
+    <p> The following message will be sent to our inbox: </p>
+    <p> Message is: @Model.message</p>
+}
